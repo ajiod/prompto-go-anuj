@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prompto Go — an AI-powered prompt making workspace for creators, students and builders.">
+  <meta name="theme-color" content="#0b1020"><title>Prompto Go — Make better prompts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status"></div>
+<section id="authScreen" class="auth-wrap">
+  <div class="auth-brand"><div class="logo-mark">P<span>✦</span></div><span>Prompto <b>Go</b></span></div>
+  <div class="auth-card">
+    <div class="eyebrow">YOUR IDEAS, UPGRADED</div><h1 id="authTitle">Welcome back.</h1><p class="muted" id="authSubtitle">Sign in to your prompt workspace.</p>
+    <form id="authForm">
+      <div id="nameField" class="field hidden"><label>Your name</label><input id="authName" autocomplete="name" placeholder="Enter your name"></div>
+      <div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="field"><label>Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required></div>
+      <button class="btn primary full" id="authSubmit">Sign in <span>→</span></button>
+    </form>
+    <p class="auth-switch"><span id="switchText">New to Prompto Go?</span> <button class="link-btn" id="switchAuth">Create account</button></p>
+    <p class="tiny muted">By continuing, you agree to use the platform responsibly.</p>
+  </div>
+  <div class="auth-foot">Think it. Describe it. Prompt it.</div>
+</section>
+
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <a class="brand" href="#"><div class="logo-mark">P<span>✦</span></div><span>Prompto <b>Go</b></span></a>
+    <button class="btn primary new-prompt" data-page="create">＋ <span data-i18n="newPrompt">New prompt</span></button>
+    <div class="nav-label" data-i18n="workspace">WORKSPACE</div>
+    <nav>
+      <button class="nav-item active" data-page="home"><span>⌂</span><span data-i18n="overview">Overview</span></button>
+      <button class="nav-item" data-page="create"><span>✧</span><span data-i18n="promptStudio">Prompt Studio</span></button>
+      <button class="nav-item" data-page="build"><span>◈</span><span data-i18n="buildThings">Build New Things</span><i class="nav-dot"></i></button>
+      <button class="nav-item" data-page="assistant"><span>✳</span><span data-i18n="aiAssistant">AI Assistant</span></button>
+      <button class="nav-item" data-page="hackathons"><span>⚡</span><span data-i18n="hackathonHub">Hackathon Hub</span></button>
+      <button class="nav-item" data-page="saved"><span>▤</span><span data-i18n="savedPrompts">Saved prompts</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="language-box"><span>文</span><select id="uiLanguage" aria-label="Interface language"><option value="English">English</option><option value="Hindi">हिन्दी</option></select></div>
+      <button class="nav-item" id="logoutBtn"><span>↪</span><span data-i18n="logout">Log out</span></button>
+      <div class="user-mini"><div class="avatar" id="avatar">U</div><div><b id="sideUser">User</b><small>Prompt maker</small></div><span class="online"></span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="pageCrumb">Overview</b></div><div class="top-actions"><span class="status-pill"><i></i> AI workspace</span><button class="icon-btn" id="topLanguage">EN</button><div class="avatar small" id="topAvatar">U</div></div></header>
+    <div class="content">
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow">THE PROMPT ENGINE FOR YOUR IDEAS</div><h1>Turn your ideas<br>into <span>powerful prompts.</span></h1>
+          <p>From a one-line thought to a detailed, ready-to-use prompt. Let AI help you think, create and build.</p>
+          <div class="hero-buttons"><button class="btn primary" data-page="create">Create a prompt <b>↗</b></button><button class="btn ghost-light" data-page="build">Build something new</button></div></div>
+          <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="prompt-float"><div class="float-top"><span class="spark">✦</span> PROMPTO ENGINE <span class="live">● LIVE</span></div><div class="fake-line wide"></div><div class="fake-line"></div><div class="fake-line short"></div><div class="float-result"><span>✧</span><div><b>Idea → Clarity → Prompt</b><small>Structured. Specific. Ready to use.</small></div></div></div><div class="art-tag tag-a">✦ AI refined</div><div class="art-tag tag-b">⌘ Copy ready</div></div>
+        </div>
+        <div class="statement"><span class="statement-icon">✦</span><div><b><u>This is a Prompt Making Website.</u></b><small>One place to create, improve, save and explore prompts.</small></div></div>
+        <div class="section-head"><div><div class="eyebrow">START CREATING</div><h2>What do you want to make?</h2><p class="muted">Choose a starting point. You can refine everything later.</p></div></div>
+        <div class="category-grid">
+          <button class="category-card" data-category="Text & Writing"><span class="cat-icon violet">✎</span><b>Text & Writing</b><small>Blogs, emails, stories, scripts</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-category="Image Generation"><span class="cat-icon pink">▧</span><b>Image Generation</b><small>Visuals, art direction, designs</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-category="Video Generation"><span class="cat-icon orange">▶</span><b>Video Generation</b><small>Scenes, reels, storyboards</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-category="Coding & Websites"><span class="cat-icon blue">⌘</span><b>Coding & Websites</b><small>Apps, websites, code and tools</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-category="Study & Education"><span class="cat-icon green">⌑</span><b>Study & Education</b><small>Notes, learning, explanations</small><span class="card-arrow">↗</span></button>
+          <button class="category-card" data-category="Business & Marketing"><span class="cat-icon yellow">◈</span><b>Business & Marketing</b><small>Plans, brands, campaigns</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="bottom-grid"><div class="panel"><div class="panel-head"><div><h3>Quick start</h3><p class="muted">A guided way to shape your idea.</p></div><span class="panel-icon">✧</span></div><button class="quick-row" data-page="build"><span class="quick-symbol">◈</span><span><b>Build New Things</b><small>Answer a few questions, get a complete prompt.</small></span><span>→</span></button><button class="quick-row" data-page="assistant"><span class="quick-symbol">✳</span><span><b>Talk to AI Assistant</b><small>Brainstorm, ask, refine and learn.</small></span><span>→</span></button></div>
+        <div class="panel mini-panel"><div class="eyebrow">YOUR WORKSPACE</div><h3>Keep every good idea.</h3><p class="muted">Save your favourite prompts and revisit them whenever you need.</p><button class="text-action" data-page="saved">View saved prompts →</button></div></div>
+      </section>
+
+      <section class="page" id="page-create">
+        <div class="page-heading"><div class="eyebrow">PROMPT STUDIO</div><h1>Make a prompt that <span>works harder.</span></h1><p class="muted">Tell us what you need. AI will turn it into a structured prompt you can use anywhere.</p></div>
+        <div class="studio-layout"><div class="panel form-panel">
+          <div class="step-label"><span>01</span> DEFINE YOUR REQUEST</div>
+          <div class="field"><label>What type of prompt do you need?</label><select id="category"><option>Text & Writing</option><option>Image Generation</option><option>Video Generation</option><option>Coding & Websites</option><option>Study & Education</option><option>Business & Marketing</option><option>Presentation & Design</option><option>Research & Analysis</option><option>Hackathon Project</option><option>Other</option></select></div>
+          <div class="field"><label>What is the purpose? <em>Why will you use it?</em></label><input id="purpose" placeholder="e.g. Build a portfolio website for my college project"></div>
+          <div class="field"><label>Describe your idea / requirements</label><textarea id="details" rows="6" placeholder="Explain what you want, who it is for, features, style, tools or any other details..."></textarea></div>
+          <div class="two-fields"><div class="field"><label>Prompt language</label><select id="promptLanguage"><option>English</option><option>Hindi</option></select></div><div class="field"><label>Prompt style</label><select id="tone"><option>Detailed</option><option>Simple and beginner-friendly</option><option>Professional</option><option>Creative</option><option>Technical and precise</option></select></div></div>
+          <button class="btn primary full" id="generateBtn">✦ Generate my prompt <span>→</span></button><p class="tiny muted center">AI-generated results may need review. No tool can guarantee identical results across platforms.</p>
+        </div><div class="panel result-panel"><div class="result-head"><div><div class="step-label"><span>02</span> YOUR GENERATED PROMPT</div><h3 id="resultTitle">Your prompt will appear here</h3></div><span class="result-spark">✦</span></div><div id="resultPlaceholder" class="result-placeholder"><div class="placeholder-icon">✧</div><b>Ready when you are.</b><p>Complete the details and click generate. Your ready-to-use prompt will show up here.</p></div><div id="resultOutput" class="hidden"><pre id="promptResult"></pre><div class="result-actions"><button class="btn primary" id="copyPrompt">▣ Copy prompt</button><button class="btn secondary" id="savePrompt">♡ Save</button></div></div><div class="result-tip"><span>✦</span><p><b>Pro tip</b><br>Tell the AI which platform you will use (for example, ChatGPT, an image tool or a code assistant) for more relevant instructions.</p></div></div></div>
+      </section>
+
+      <section class="page" id="page-build">
+        <div class="page-heading"><div class="eyebrow">GUIDED IDEA BUILDER</div><h1>Let's build <span>something new.</span></h1><p class="muted">A step-by-step discovery flow. Answer what you know; skip anything you haven't decided yet.</p></div>
+        <div class="wizard panel"><div class="wizard-top"><div><span class="step-label"><span id="wizardStepNo">01</span> IDEA DISCOVERY</span><h2 id="wizardTitle">What do you want to build?</h2><p class="muted" id="wizardDesc">Start with the big picture. There are no wrong answers.</p></div><div class="progress"><div id="progressFill"></div></div></div><div id="wizardBody"></div><div class="wizard-actions"><button class="btn secondary" id="wizardBack" disabled>← Back</button><button class="btn primary" id="wizardNext">Continue →</button></div></div>
+      </section>
+
+      <section class="page" id="page-assistant">
+        <div class="page-heading"><div class="eyebrow">PROMPTO AI</div><h1>Your thinking <span>partner.</span></h1><p class="muted">Brainstorm ideas, understand concepts or improve your prompts through conversation.</p></div>
+        <div class="chat-panel panel"><div class="chat-top"><div class="ai-avatar">✳</div><div><b>Prompto AI Assistant</b><small><i></i> Ready to help</small></div><select id="chatLanguage"><option>English</option><option>Hindi</option></select></div><div id="chatMessages" class="chat-messages"><div class="chat-message assistant"><div class="chat-bubble">Hi! I'm your Prompto Go assistant. Tell me what you're trying to create, or ask me anything about prompts, projects and ideas. ✨</div></div></div><form id="chatForm" class="chat-input"><textarea id="chatInput" rows="1" placeholder="Ask anything or describe your idea..." required></textarea><button class="btn primary" type="submit">↑</button></form><div class="tiny muted chat-note">AI responses can be inaccurate. Verify important technical, academic or safety information.</div></div>
+      </section>
+
+      <section class="page" id="page-hackathons">
+        <div class="page-heading"><div class="eyebrow">INNOVATION CORNER</div><h1>Think bigger. <span>Build impact.</span></h1><p class="muted">Explore starter ideas, understand the problem and turn a concept into a project prompt.</p></div>
+        <div class="hack-hero"><div><div class="eyebrow">IDEAS WITH PURPOSE</div><h2>Good projects start<br>with a real problem.</h2><p>Browse project concepts, possible technology stacks and practical starting points.</p></div><div class="hack-symbol">⚡</div></div>
+        <div id="hackGrid" class="hack-grid"></div>
+      </section>
+
+      <section class="page" id="page-saved">
+        <div class="page-heading"><div class="eyebrow">YOUR LIBRARY</div><h1>Saved <span>prompts.</span></h1><p class="muted">Your prompt collection, all in one place.</p></div>
+        <div id="savedList" class="saved-list"><div class="empty-state">No saved prompts yet. Create one in Prompt Studio.</div></div>
+      </section>
+    </div>
+    <footer>© 2026 Prompto Go <span>Made for curious minds.</span><span>AI-powered prompt engineering workspace</span></footer>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body></html>
